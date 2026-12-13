@@ -24,6 +24,7 @@ RELEASE_PRIVACY_FORBIDDEN = [
     "診断ログ",
     "INTERNET",
     "RECORD_AUDIO",
+    "kaynos.gm@gmail.com",
     'href="index.html"',
     'href="privacy.html"',
     'href="terms.html"',
@@ -96,7 +97,8 @@ def validate() -> None:
         "利用目的",
         "情報の保存および削除",
         "第三者提供",
-        "kaynos.gm@gmail.com",
+        "kaynos.develop@gmail.com",
+        "mailto:kaynos.develop@gmail.com",
     )
     forbid_text(ROOT / "privacy-release.html", *RELEASE_PRIVACY_FORBIDDEN)
 

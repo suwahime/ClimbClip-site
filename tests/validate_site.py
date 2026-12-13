@@ -8,12 +8,24 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_FILES = [
     ROOT / "index.html",
     ROOT / "privacy.html",
+    ROOT / "privacy-release.html",
     ROOT / "terms.html",
     ROOT / "style.css",
     ROOT / ".nojekyll",
 ]
-HTML_FILES = [ROOT / "index.html", ROOT / "privacy.html", ROOT / "terms.html"]
+DEV_SITE_HTML_FILES = [ROOT / "index.html", ROOT / "privacy.html", ROOT / "terms.html"]
+ALL_HTML_FILES = [*DEV_SITE_HTML_FILES, ROOT / "privacy-release.html"]
 NAV_TARGETS = ["index.html", "privacy.html", "terms.html"]
+RELEASE_PRIVACY_FORBIDDEN = [
+    "Google Drive",
+    "drive.file",
+    "OAuth",
+    "Google Picker",
+    "診断ログ",
+    'href="index.html"',
+    'href="privacy.html"',
+    'href="terms.html"',
+]
 
 
 def fail(message: str) -> None:
@@ -29,18 +41,28 @@ def require_text(path: Path, *needles: str) -> str:
     return text
 
 
+def forbid_text(path: Path, *needles: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    for needle in needles:
+        if needle in text:
+            fail(f"{path.name} contains forbidden text: {needle}")
+
+
 def validate() -> None:
     for path in REQUIRED_FILES:
         if not path.exists():
             fail(f"missing required file: {path.relative_to(ROOT)}")
 
-    for path in HTML_FILES:
+    for path in ALL_HTML_FILES:
         text = require_text(path, '<html lang="ja">', 'href="style.css"')
+        if re.search(r'(?:href|src)="/', text):
+            fail(f"{path.name} contains a root-absolute URL that can break GitHub Pages project paths")
+
+    for path in DEV_SITE_HTML_FILES:
+        text = path.read_text(encoding="utf-8")
         for target in NAV_TARGETS:
             if f'href="{target}"' not in text:
                 fail(f"{path.name} is missing navigation link to {target}")
-        if re.search(r'(?:href|src)="/', text):
-            fail(f"{path.name} contains a root-absolute URL that can break GitHub Pages project paths")
 
     require_text(
         ROOT / "index.html",
@@ -64,6 +86,17 @@ def validate() -> None:
         "日本法",
         "kaynos.gm@gmail.com",
     )
+    require_text(
+        ROOT / "privacy-release.html",
+        "ClimbClip",
+        "プライバシーポリシー",
+        "端末内",
+        "android.permission.CAMERA",
+        "android.permission.INTERNET",
+        "android.permission.RECORD_AUDIO",
+        "kaynos.gm@gmail.com",
+    )
+    forbid_text(ROOT / "privacy-release.html", *RELEASE_PRIVACY_FORBIDDEN)
 
     print("All site validation checks passed.")
 

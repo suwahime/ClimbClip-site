@@ -2,10 +2,16 @@
 
 ClimbClip の公開情報サイトです。
 
-Google OAuth の外部向け運用に必要な公開ページとして、以下を提供します。
+## 公開ページ
+
+ストアリリース（一般公開版アプリ）向け:
+
+- プライバシーポリシー（リリース版）: `privacy-release.html`
+
+Google OAuth（開発・検証用の Google Drive 連携）向け:
 
 - ホーム: `index.html`
-- プライバシーポリシー: `privacy.html`
+- プライバシーポリシー（開発・検証版）: `privacy.html`
 - 利用規約: `terms.html`
 
 ## GitHub Pages
@@ -14,9 +20,12 @@ PR マージ後、GitHub リポジトリの **Settings → Pages** で公開元�
 
 公開予定 URL:
 
-- `https://suwahime.github.io/ClimbClip-site/`
-- `https://suwahime.github.io/ClimbClip-site/privacy.html`
-- `https://suwahime.github.io/ClimbClip-site/terms.html`
+- ストアリリース（一般公開版アプリ）向け:
+  - `https://suwahime.github.io/ClimbClip-site/privacy-release.html`
+- Google OAuth（開発・検証用）向け:
+  - `https://suwahime.github.io/ClimbClip-site/`
+  - `https://suwahime.github.io/ClimbClip-site/privacy.html`
+  - `https://suwahime.github.io/ClimbClip-site/terms.html`
 
 ## ローカル検証
 

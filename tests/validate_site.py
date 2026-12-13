@@ -24,6 +24,7 @@ RELEASE_PRIVACY_FORBIDDEN = [
     "診断ログ",
     "INTERNET",
     "RECORD_AUDIO",
+    "記録管理",
     "kaynos.gm@gmail.com",
     'href="index.html"',
     'href="privacy.html"',

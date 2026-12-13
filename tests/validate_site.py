@@ -22,6 +22,8 @@ RELEASE_PRIVACY_FORBIDDEN = [
     "OAuth",
     "Google Picker",
     "診断ログ",
+    "INTERNET",
+    "RECORD_AUDIO",
     'href="index.html"',
     'href="privacy.html"',
     'href="terms.html"',
@@ -90,10 +92,10 @@ def validate() -> None:
         ROOT / "privacy-release.html",
         "ClimbClip",
         "プライバシーポリシー",
-        "端末内",
-        "android.permission.CAMERA",
-        "android.permission.INTERNET",
-        "android.permission.RECORD_AUDIO",
+        "カメラ権限",
+        "利用目的",
+        "情報の保存および削除",
+        "第三者提供",
         "kaynos.gm@gmail.com",
     )
     forbid_text(ROOT / "privacy-release.html", *RELEASE_PRIVACY_FORBIDDEN)
